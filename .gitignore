@@ -1,0 +1,5 @@
+venv/
+__pycathe__/
+*.pyc
+*sqlite3
+.env
