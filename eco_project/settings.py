@@ -22,7 +22,10 @@ env = environ.Env(
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Lecture du fichier .env
-environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
+try:
+    environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
+except Exception:
+    pass
 
 # Lecture sécurisée des variables depuis le fichier .env
 SECRET_KEY = env('SECRET_KEY')
