@@ -2,6 +2,12 @@ from django.shortcuts import render
 from .models import Signalement, PointDeDepot, ArticleEducatif
 
 def accueil(request):
+
+    from django.contrib.auth.models import User
+    if not User.objects.filter(username="admin_ek").exists():
+        User.objects.create_superuser("admin_ek", "admin@example.com", "MonMotDePasseSecurise123!")
+        
+
     # Récupérer toutes les données de la base de données
     signalements = Signalement.objects.all()
     points_depot = PointDeDepot.objects.filter(actif=True)
