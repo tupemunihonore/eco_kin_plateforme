@@ -29,7 +29,7 @@ except Exception:
 
 # Lecture sécurisée des variables depuis le fichier .env
 SECRET_KEY = env('SECRET_KEY')
-DEBUG = env.get_value('DEBUG', cast=bool)
+DEBUG = True
 
 # Permettre à Render d'accéder à ton application en production
 ALLOWED_HOSTS = ['*']
