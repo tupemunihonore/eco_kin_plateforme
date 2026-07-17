@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article.titre }} - EcoKin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/npm/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🌱 EcoKin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <article class="bg-white p-5 rounded shadow-sm">
+                    <h1 class="fw-bold text-success mb-3">{{ article.titre }}</h1>
+                    <p class="text-muted small mb-4">Publié le {{ article.date_publication|date:"d F Y à H:i" }}</p>
+                    
+                    {% if article.image %}
+                        <img src="{{ article.image.url }}" class="img-fluid rounded mb-4 w-100" alt="{{ article.titre }}">
+                    {% endif %}
+                    
+                    <div class="article-content fs-5" style="line-height: 1.8; white-space: pre-line;">
+                        {{ article.contenu }}
+                    </div>
+                    
+                    <div class="mt-5 pt-4 border-top">
+                        <a href="/" class="btn btn-success">← Retour à l'accueil</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
